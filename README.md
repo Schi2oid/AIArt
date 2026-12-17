@@ -104,3 +104,5 @@ npx wrangler pages deploy out --project-name aiart-occultism --branch main
 Cloudflare Pages 项目名及 `pages.dev` 子域名只支持小写，因此项目名为 `aiart-occultism`。首次使用 Wrangler 时运行 `npx wrangler login` 完成账号授权。
 
 GitHub Actions 自动部署配置在 `.github/workflows/deploy-cloudflare-pages.yml`。向 `Schi2oid/AIArt` 的 `main` 分支推送，或在 Actions 页面手动运行 `Deploy to Cloudflare Pages`，都会构建静态站点并部署到 Production。工作流使用仓库 Secrets 中的 `CLOUDFLARE_API_TOKEN`（Cloudflare Pages: Edit）与 `CLOUDFLARE_ACCOUNT_ID`。
+
+为满足 Cloudflare Pages 单文件 25 MiB 的上限，`main` 中的 `public/Audio/Kabbalah Music Kabbalah Meditation Yaheshua.mp3`（96 kbps）与 `public/videos/scaphe-of-light.mp4`（1080p、H.264 CRF 20）保留了压缩版；后续从上游 `deploy` 分支合并时不要用原件覆盖它们。
