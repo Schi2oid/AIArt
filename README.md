@@ -88,3 +88,19 @@ npm run test:e2e
 Next.js 16.5.0 + React 19.3.1 直接使用 `import { ViewTransition } from 'react'`。该组合无需 `experimental.viewTransition`；`next.config.js` 保留规范要求的 `transpilePackages`。转场只包裹页面内容，不包裹场景宿主。
 
 Next Link 导航触发淡出淡入；浏览器历史前进后退按 Next 官方当前行为直接导航。无浏览器 API 时 React 自动降级，减少动态效果由 CSS 禁用动画。参考：https://nextjs.org/docs/app/guides/view-transitions 。
+
+## Cloudflare Pages 部署
+
+线上地址：https://aiart-occultism.pages.dev/
+
+站点的生产部署为静态导出（`out/`），不依赖服务端运行时。`NEXT_STATIC_EXPORT=1` 会启用 Next.js 的静态导出配置：
+
+```powershell
+$env:NEXT_STATIC_EXPORT = '1'
+npm run build
+npx wrangler pages deploy out --project-name aiart-occultism --branch main
+```
+
+Cloudflare Pages 项目名及 `pages.dev` 子域名只支持小写，因此项目名为 `aiart-occultism`。首次使用 Wrangler 时运行 `npx wrangler login` 完成账号授权。
+
+GitHub Actions 自动部署配置在 `.github/workflows/deploy-cloudflare-pages.yml`。向 `Schi2oid/AIArt` 的 `main` 分支推送，或在 Actions 页面手动运行 `Deploy to Cloudflare Pages`，都会构建静态站点并部署到 Production。工作流使用仓库 Secrets 中的 `CLOUDFLARE_API_TOKEN`（Cloudflare Pages: Edit）与 `CLOUDFLARE_ACCOUNT_ID`。
